@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix កម្មវិធីស្ទីលតុបតែងគេហដ្ឋាន (Interior Design Styles)",
+  "description": "Mobile Application ស្ទីលតុបតែងផ្ទះ និងក្បួនពណ៌ ៦០-៣០-១០ ជាមួយ ៨ Tab ខាងក្រោម",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
