@@ -6,19 +6,14 @@ import { SideTabBar, NAV_TABS } from './components/SideTabBar';
 import { StyleDetailSheet } from './components/StyleDetailSheet';
 import { StylePickerWizard } from './components/StylePickerWizard';
 import { BudgetTab } from './components/tabs/BudgetTab';
-import { ChecklistTab } from './components/tabs/ChecklistTab';
 import { ColorRuleTab } from './components/tabs/ColorRuleTab';
 import { HomeTab } from './components/tabs/HomeTab';
 import { MaterialsTab } from './components/tabs/MaterialsTab';
 import { RoomsTab } from './components/tabs/RoomsTab';
 import { SavedTab } from './components/tabs/SavedTab';
 import { StylesTab } from './components/tabs/StylesTab';
+import { CURATED_60_30_10_PRESETS } from './data/interiorData';
 import {
-  CURATED_60_30_10_PRESETS,
-  DEFAULT_CHECKLIST_ITEMS,
-} from './data/interiorData';
-import {
-  ChecklistItem,
   ColorRulePalette,
   InteriorStyle,
   SavedCustomPalette,
@@ -28,7 +23,6 @@ import {
 const STORAGE_KEYS = {
   savedStyles: 'khmer_interior_saved_styles_v1',
   savedPalettes: 'khmer_interior_saved_palettes_v1',
-  checklist: 'khmer_interior_checklist_v1',
 };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -59,12 +53,6 @@ export default function App() {
   const [savedPalettes, setSavedPalettes] = useState<SavedCustomPalette[]>(() =>
     readStorage<SavedCustomPalette[]>(STORAGE_KEYS.savedPalettes, [])
   );
-  const [checklistItems, setChecklistItems] = useState<ChecklistItem[]>(() =>
-    readStorage<ChecklistItem[]>(
-      STORAGE_KEYS.checklist,
-      DEFAULT_CHECKLIST_ITEMS
-    )
-  );
 
   useEffect(() => {
     try {
@@ -87,17 +75,6 @@ export default function App() {
       // ignore
     }
   }, [savedPalettes]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        STORAGE_KEYS.checklist,
-        JSON.stringify(checklistItems)
-      );
-    } catch {
-      // ignore
-    }
-  }, [checklistItems]);
 
   const handleSelectTab = (tab: TabId) => {
     setActiveTab(tab);
@@ -133,32 +110,6 @@ export default function App() {
 
   const handleRemovePalette = (paletteId: string) => {
     setSavedPalettes((prev) => prev.filter((p) => p.id !== paletteId));
-  };
-
-  const handleToggleChecklist = (id: string) => {
-    setChecklistItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, done: !item.done } : item
-      )
-    );
-  };
-
-  const handleAddChecklist = (
-    phaseKm: ChecklistItem['phaseKm'],
-    titleKm: string
-  ) => {
-    setChecklistItems((prev) => [
-      ...prev,
-      { id: `c-${Date.now()}`, phaseKm, titleKm, done: false },
-    ]);
-  };
-
-  const handleDeleteChecklist = (id: string) => {
-    setChecklistItems((prev) => prev.filter((item) => item.id !== id));
-  };
-
-  const handleResetChecklist = () => {
-    setChecklistItems(DEFAULT_CHECKLIST_ITEMS);
   };
 
   const currentTabConfig =
@@ -282,15 +233,6 @@ export default function App() {
                     <BudgetTab
                       selectedStyle={budgetStyle}
                       onClearSelectedStyle={() => setBudgetStyle(null)}
-                    />
-                  )}
-                  {activeTab === 'checklist' && (
-                    <ChecklistTab
-                      items={checklistItems}
-                      onToggleItem={handleToggleChecklist}
-                      onAddItem={handleAddChecklist}
-                      onDeleteItem={handleDeleteChecklist}
-                      onResetItems={handleResetChecklist}
                     />
                   )}
                   {activeTab === 'saved' && (

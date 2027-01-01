@@ -2,7 +2,6 @@ import {
   BedDouble,
   Bookmark,
   Calculator,
-  CheckSquare,
   Compass,
   Home,
   Layers,
@@ -25,7 +24,6 @@ export const NAV_TABS: NavTabConfig[] = [
   { id: 'rooms', labelKm: 'បន្ទប់', icon: BedDouble },
   { id: 'materials', labelKm: 'សម្ភារៈ', icon: Layers },
   { id: 'budget', labelKm: 'ថវិកា', icon: Calculator },
-  { id: 'checklist', labelKm: 'បញ្ជីការងារ', icon: CheckSquare },
   { id: 'saved', labelKm: 'រក្សាទុក', icon: Bookmark },
 ];
 
@@ -66,7 +64,7 @@ export function SideTabBar({
   return (
     <nav
       ref={navRef}
-      aria-label="ម៉ឺនុយទាំង ៨ នៅចំហៀង"
+      aria-label="ម៉ឺនុយទាំង ៧ នៅចំហៀង"
       onMouseLeave={() => setHoveredTooltip(null)}
       className={`relative shrink-0 bg-white/95 backdrop-blur-md border-r border-stone-200 flex flex-col py-2 px-1.5 z-30 ${
         isFramedMobile ? 'w-[58px]' : 'w-[58px] md:w-[64px]'

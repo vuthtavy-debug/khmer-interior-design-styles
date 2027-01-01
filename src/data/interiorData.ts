@@ -1,5 +1,4 @@
 import {
-  ChecklistItem,
   ColorRulePalette,
   InteriorStyle,
   MaterialSpec,
@@ -1068,19 +1067,4 @@ export const MATERIAL_SPECS: MaterialSpec[] = [
     bestForKm: 'ដៃទ្វារ ក្បាលរ៉ូប៊ីណេ ស៊ុមកញ្ចក់ និងជើងចង្កៀង',
     careTipKm: 'ជៀសវាងទឹកថ្នាំលាងកាត់ខ្លាំង ប្រើក្រណាត់ទន់ជូតថ្មមៗ។',
   },
-];
-
-export const DEFAULT_CHECKLIST_ITEMS: ChecklistItem[] = [
-  { id: 'c1', phaseKm: 'រៀបចំប្លង់', titleKm: 'វាស់ទំហំបន្ទប់ ទទឹង បណ្តោយ និងកម្ពស់ពិដាន', done: true },
-  { id: 'c2', phaseKm: 'រៀបចំប្លង់', titleKm: 'ជ្រើសរើសស្ទីលគោល ១ ដើម្បីកុំឱ្យរញ៉េរញ៉ៃ', done: true },
-  { id: 'c3', phaseKm: 'រៀបចំប្លង់', titleKm: 'គូសទីតាំងព្រីភ្លើង កុងតាក់ និងផ្លូវដើរ (75–90cm)', done: false },
-  { id: 'c4', phaseKm: 'ពណ៌ និងជញ្ជាំង', titleKm: 'កំណត់ពណ៌ 60% សម្រាប់ជញ្ជាំង ពិដាន និងកម្រាល', done: false },
-  { id: 'c5', phaseKm: 'ពណ៌ និងជញ្ជាំង', titleKm: 'សាកល្បងលាបគំរូពណ៌លើជញ្ជាំងក្រោមពន្លឺថ្ងៃ និងភ្លើងយប់', done: false },
-  { id: 'c6', phaseKm: 'ពណ៌ និងជញ្ជាំង', titleKm: 'រៀបចំវាំងននខ្ពស់ជិតពិដាន ដើម្បីឱ្យបន្ទប់មើលទៅខ្ពស់', done: false },
-  { id: 'c7', phaseKm: 'គ្រឿងសង្ហារិម', titleKm: 'ជ្រើសសាឡុង និងទូធំៗក្នុងពណ៌ 30% (Secondary)', done: false },
-  { id: 'c8', phaseKm: 'គ្រឿងសង្ហារិម', titleKm: 'ទិញកម្រាលព្រំទំហំសមាមាត្រនឹងសាឡុង', done: false },
-  { id: 'c9', phaseKm: 'គ្រឿងសង្ហារិម', titleKm: 'បញ្ជាក់ទំហំគ្រឿងសង្ហារិមអាចឆ្លងកាត់ជណ្តើរ/ជណ្តើរយន្តបាន', done: false },
-  { id: 'c10', phaseKm: 'ភ្លើង និងតុបតែង', titleKm: 'ដំឡើងភ្លើង ៣ ស្រទាប់ (Ambient, Task, Accent)', done: false },
-  { id: 'c11', phaseKm: 'ភ្លើង និងតុបតែង', titleKm: 'បន្ថែមពណ៌ 10% តាមរយៈខ្នើយ រូបភាព និងថូផ្កា', done: false },
-  { id: 'c12', phaseKm: 'ភ្លើង និងតុបតែង', titleKm: 'ដាក់រុក្ខជាតិបៃតង ១–២ ដើមបង្កើនខ្យល់បរិសុទ្ធ', done: false },
 ];

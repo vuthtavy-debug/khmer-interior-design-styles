@@ -5,7 +5,6 @@ export type TabId =
   | 'rooms'
   | 'materials'
   | 'budget'
-  | 'checklist'
   | 'saved';
 
 export interface ColorSlot {
@@ -82,13 +81,6 @@ export interface MaterialSpec {
   textureNoteKm: string;
   bestForKm: string;
   careTipKm: string;
-}
-
-export interface ChecklistItem {
-  id: string;
-  phaseKm: 'រៀបចំប្លង់' | 'ពណ៌ និងជញ្ជាំង' | 'គ្រឿងសង្ហារិម' | 'ភ្លើង និងតុបតែង';
-  titleKm: string;
-  done: boolean;
 }
 
 export interface SavedCustomPalette extends ColorRulePalette {

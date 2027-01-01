@@ -1,4 +1,4 @@
-import { ArrowRight, Bookmark, Compass, Palette, Sparkles } from 'lucide-react';
+import { ArrowRight, Bookmark, Compass, Palette } from 'lucide-react';
 import { INTERIOR_STYLES } from '../../data/interiorData';
 import { InteriorStyle, TabId } from '../../types/interior';
 import { ResilientStyleImage } from '../ArchitecturalCardSvg';
@@ -36,7 +36,7 @@ export function HomeTab({
               ស្ទីលតុបតែងគេហដ្ឋាន និងសិល្បៈផ្គូផ្គងពណ៌ប្រកបដោយតុល្យភាព
             </h1>
             <p className="text-xs @sm:text-base text-stone-600 leading-relaxed max-w-xl">
-              រុករកស្ទីលតុបតែងផ្ទះទាំង {totalStyles} ប្រភេទ សាកល្បងផ្គូផ្គងពណ៌តាមក្បួន ៦០-៣០-១០ ផ្ទាល់ភ្នែក គណនាថវិកា និងរៀបចំបញ្ជីការងារសម្រាប់គ្រប់បន្ទប់។
+              រុករកស្ទីលតុបតែងផ្ទះទាំង {totalStyles} ប្រភេទ សាកល្បងផ្គូផ្គងពណ៌តាមក្បួន ៦០-៣០-១០ ផ្ទាល់ភ្នែក និងគណនាថវិកាសម្រាប់គ្រប់បន្ទប់។
             </p>
           </div>
 
@@ -232,7 +232,7 @@ export function HomeTab({
       </section>
 
       {/* Quick Tools Grid */}
-      <section className="grid grid-cols-1 @md:grid-cols-3 gap-3.5 @md:gap-4">
+      <section className="grid grid-cols-1 @md:grid-cols-2 gap-3.5 @md:gap-4">
         <button
           type="button"
           onClick={() => onNavigateTab('rooms')}
@@ -258,23 +258,6 @@ export function HomeTab({
           </h3>
           <p className="text-xs sm:text-sm text-stone-600">
             ប៉ាន់ស្មានចំណាយជាដុល្លារ និងប្រាក់រៀលមុនពេលទិញសម្ភារៈ។
-          </p>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onNavigateTab('checklist')}
-          className="p-5 bg-white rounded-2xl border border-stone-200 text-left hover:border-stone-300 transition-colors space-y-1.5"
-        >
-          <p className="text-xs font-semibold text-amber-800 flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5" />
-            Tab ៧ · ដំណើរការអនុវត្ត
-          </p>
-          <h3 className="text-[15px] font-semibold text-stone-900 leading-[1.6]">
-            បញ្ជីត្រួតពិនិត្យការតុបតែងផ្ទះ
-          </h3>
-          <p className="text-xs sm:text-sm text-stone-600">
-            តាមដានជំហានការងារពីការវាស់ប្លង់រហូតដល់ការដាក់គ្រឿងតុបតែង។
           </p>
         </button>
       </section>
